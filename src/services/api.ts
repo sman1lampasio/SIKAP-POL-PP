@@ -22,6 +22,9 @@ export interface StoredSession {
   mode: 'gas' | 'local';
 }
 
+export const DEFAULT_GAS_URL =
+  'https://script.google.com/macros/s/AKfycbyNazJevNInbYYiX0R5HwrYAsl-iIX-Ct68Et8BgoQJ9ZvyE11KKtMo780hk4UcFAWs/exec';
+
 export function getGasUrl(): string {
   try {
     const saved = localStorage.getItem(STORAGE_URL_KEY);
@@ -29,7 +32,7 @@ export function getGasUrl(): string {
   } catch {
     // ignore storage errors
   }
-  return String(import.meta.env.VITE_GAS_API_URL || '').trim();
+  return String(import.meta.env.VITE_GAS_API_URL || DEFAULT_GAS_URL).trim();
 }
 
 export function setGasUrl(url: string): void {
@@ -80,15 +83,33 @@ function saveLocalState(state: AppStateData): void {
 }
 
 async function callGas<T>(url: string, payload: Record<string, unknown>): Promise<T> {
-  const res = await fetch(url, {
-    method: 'POST',
-    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-    body: JSON.stringify(payload),
-  });
+  let res: Response;
+  try {
+    res = await fetch(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+      body: JSON.stringify(payload),
+    });
+  } catch {
+    throw new Error(
+      'Tidak dapat terhubung ke Google Apps Script. Pastikan kode backend/Code.gs terbaru (dengan fungsi doPost) sudah di-deploy sebagai versi baru dan akses diset ke "Anyone".'
+    );
+  }
   if (!res.ok) {
     throw new Error(`Gagal menghubungi server Apps Script (HTTP ${res.status}).`);
   }
-  const json = (await res.json()) as { ok: boolean; data?: T; error?: string };
+  const text = await res.text();
+  let json: { ok: boolean; data?: T; error?: string };
+  try {
+    json = JSON.parse(text) as { ok: boolean; data?: T; error?: string };
+  } catch {
+    if (text.includes('Script function not found: doPost')) {
+      throw new Error(
+        'Apps Script belum memiliki fungsi doPost. Salin isi file backend/Code.gs ke editor Apps Script, lalu Deploy → Manage deployments → Edit → Version: New version.'
+      );
+    }
+    throw new Error('Respons server Apps Script bukan JSON valid. Periksa versi deployment Web App Anda.');
+  }
   if (!json.ok) {
     throw new Error(json.error || 'Terjadi kesalahan pada server.');
   }

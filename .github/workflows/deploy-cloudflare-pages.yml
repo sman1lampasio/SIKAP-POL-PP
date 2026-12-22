@@ -35,7 +35,7 @@ jobs:
 
       - name: Build production bundle
         env:
-          VITE_GAS_API_URL: ${{ vars.VITE_GAS_API_URL || '' }}
+          VITE_GAS_API_URL: ${{ vars.VITE_GAS_API_URL || 'https://script.google.com/macros/s/AKfycbyNazJevNInbYYiX0R5HwrYAsl-iIX-Ct68Et8BgoQJ9ZvyE11KKtMo780hk4UcFAWs/exec' }}
           VITE_APP_YEAR: "2027"
         run: npm run build
 
