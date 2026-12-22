@@ -1,0 +1,6 @@
+{
+  "name": "SIKAP Satpol PP Sulteng",
+  "description": "Sistem Informasi Kinerja, Anggaran, dan Pelaporan Satuan Polisi Pamong Praja Provinsi Sulawesi Tengah Tahun 2027.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

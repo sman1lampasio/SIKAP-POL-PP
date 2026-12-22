@@ -1,0 +1,6 @@
+name = "sikap-satpol-pp-sulteng"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-01-01"
+
+[vars]
+VITE_APP_YEAR = "2027"
