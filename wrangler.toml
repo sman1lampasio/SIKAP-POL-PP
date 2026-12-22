@@ -1,6 +1,9 @@
-name = "sikap-satpol-pp-sulteng"
-pages_build_output_dir = "dist"
+name = "sikap-pol-pp"
 compatibility_date = "2026-01-01"
+
+[assets]
+directory = "./dist"
+not_found_handling = "single-page-application"
 
 [vars]
 VITE_APP_YEAR = "2027"

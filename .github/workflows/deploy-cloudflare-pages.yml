@@ -39,9 +39,9 @@ jobs:
           VITE_APP_YEAR: "2027"
         run: npm run build
 
-      - name: Deploy ke Cloudflare Pages
+      - name: Deploy ke Cloudflare Workers
         uses: cloudflare/wrangler-action@v3
         with:
           apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
           accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          command: pages deploy dist --project-name=sikap-satpol-pp-sulteng
+          command: deploy
