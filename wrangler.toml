@@ -7,4 +7,4 @@ not_found_handling = "single-page-application"
 
 [vars]
 VITE_APP_YEAR = "2027"
-VITE_GAS_API_URL = "https://script.google.com/macros/s/AKfycbyNazJevNInbYYiX0R5HwrYAsl-iIX-Ct68Et8BgoQJ9ZvyE11KKtMo780hk4UcFAWs/exec"
+VITE_GAS_API_URL = "https://script.google.com/macros/s/AKfycbwv_IKXxPYl15SPEY1LYL_bzTq811zDcWO8hQ8rXjRxMuClfw44IDZepOyq994eIFibuw/exec"

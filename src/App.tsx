@@ -541,7 +541,7 @@ export default function App() {
               </>
             )}
             <span>·</span>
-            <span>{session.mode === 'gas' ? 'Google Sheets' : 'Penyimpanan lokal'}</span>
+            <span>Google Sheets</span>
           </div>
         </div>
       </div>

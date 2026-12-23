@@ -39,5 +39,5 @@ Dan opsional di tab **Variables**:
 2. Klik **Deploy → New deployment → Web app**:
    - Execute as: **Me**
    - Who has access: **Anyone**
-3. Salin URL `/exec` ke environment variable `VITE_GAS_API_URL` di Cloudflare (atau masukkan langsung lewat tombol pengaturan server di halaman login SIKAP).
-4. Jika `VITE_GAS_API_URL` dikosongkan, aplikasi berjalan penuh dalam **Mode Penyimpanan Lokal** di browser menggunakan `localStorage`.
+3. URL `/exec` default sudah dikonfigurasi di aplikasi (`VITE_GAS_API_URL` dapat diisi di Cloudflare untuk mengganti URL tersebut).
+4. Semua login dan penyimpanan data terhubung langsung ke Google Sheets melalui backend Google Apps Script (`backend/Code.gs`).
